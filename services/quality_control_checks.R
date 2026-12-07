@@ -70,7 +70,7 @@ qualityControlCheck <- function(progress, prog_int, metadata, user_data, user_fi
     # by the fact that there could still be missing data. e.g. if only 90% of the ideal duration exists in the provided data, but only 95% of 
     # THAT data is valid (which can only be checked later in the code), meaning there really is only 86% valid data in the base period.
     if (metadata$base.start < firstyr | metadata$base.end > lastyr) {
-      warnings = paste(warnings,paste0("WARNING: Base period is only partially covered by provided data. You have specified a base period of ",
+      warnings = paste(warnings,paste0("WARNING: Base period is not entirely covered by provided data. You have specified a base period of ",
       metadata$base.start,"-",metadata$base.end," but your data covers ",firstyr,"-",lastyr,
       ". If this was deliberate you can ignore this message and only the overlapping years between your requested base period and the
        provided data will be used to calculate base period percentiles. Otherwise, please refresh this webpage and enter a valid base period in Step 1."),sep="\n")
@@ -124,8 +124,7 @@ qualityControlCheck <- function(progress, prog_int, metadata, user_data, user_fi
   # Calculate and write out thresholds only when climdex.pcic's 360-day
   # minimum is met. climdexInput.raw leaves the corresponding quantile entry
   # absent otherwise; index.calc uses that to skip dependent indices.
-  threshold_days <- sum(cio@dates >= as.PCICt(paste0(metadata$base.start, "-01-01"), cal = attr(cio@dates, "cal")) &
-                          cio@dates <= as.PCICt(paste0(metadata$base.end, "-12-31"), cal = attr(cio@dates, "cal")))
+  threshold_days <- metadata$base.period.overlap.days
   if (threshold_days > 359) {
   tavgqtiles <- get.outofbase.quantiles(cio@data$tavg, cio@data$tmin, tmax.dates = cio@dates, tmin.dates = cio@dates, base.range = c(metadata$base.start, metadata$base.end), temp.qtiles = temp.quantiles, prec.qtiles = NULL)
   cio@quantiles$tavg$outbase <- tavgqtiles$tmax$outbase # while this says tmax it is actually tavg, refer to above line.

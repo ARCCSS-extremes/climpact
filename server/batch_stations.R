@@ -81,6 +81,12 @@ processBatch <- function(progress, metadata_filepath, batchFiles, base.start, ba
         writeLines(toString(qcResult$errors), fileConn_error)
         close(fileConn_error)
       }
+    } else {
+      error.message <- paste("ERROR: Input file not found:", currentFileName)
+      message(error.message)  # Print to the terminal
+
+      dir.create(batchOutputFolder, recursive = TRUE, showWarnings = FALSE)
+      writeLines(error.message, errorfile)
     }
   }
 }
