@@ -72,8 +72,7 @@ qualityControlCheck <- function(progress, prog_int, metadata, user_data, user_fi
     if (metadata$base.start < firstyr | metadata$base.end > lastyr) {
       warnings = paste(warnings,paste0("WARNING: Base period is not entirely covered by provided data. You have specified a base period of ",
       metadata$base.start,"-",metadata$base.end," but your data covers ",firstyr,"-",lastyr,
-      ". If this was deliberate you can ignore this message and only the overlapping years between your requested base period and the
-       provided data will be used to calculate base period percentiles. Otherwise, please refresh this webpage and enter a valid base period in Step 1."),sep="\n")
+      ". If this was deliberate you can ignore this message and only the overlapping years between your requested base period and the provided data will be used to calculate base period percentiles. If there are no overlapping years between your data and the base period then percentile indices will not be calculated. If this was not your intent, please refresh this webpage and enter a valid base period in Step 1."),sep="\n")
     }
     if (overlap_days == 0L) {
       warnings = paste(warnings, "WARNING: The requested base period does not overlap the supplied data. Indices that require base-period thresholds will be skipped.", sep = "\n")
