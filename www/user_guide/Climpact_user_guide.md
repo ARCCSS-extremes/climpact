@@ -436,7 +436,7 @@ The file mystation_toolarge.csv reports precipitation values exceeding 200 mm an
 
 #### 6.1.5 mystation_tx_jumps.csv and mystation_tn_jumps.csv
 
-The files mystation_tx_jumps.csv and mystation_tn_jumps.csv lists any dates where the temperature difference with the previous day is 20 ºC or higher.
+The files mystation_tx_jumps.csv and mystation_tn_jumps.csv list each pair of consecutive observations where the absolute temperature change reaches the selected threshold (20 ºC by default). Each row gives the date and temperature of the first observation in the pair. A rise and an equal fall on consecutive days produce two rows.
 
 #### 6.1.6 mystation_tmaxmin.csv
 
